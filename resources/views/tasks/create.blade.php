@@ -1,0 +1,70 @@
+@extends('layouts.app')
+
+@section('title', 'Create Task')
+
+@section('content')
+
+    <div class="mx-auto max-w-2xl">
+
+        {{-- Page Header --}}
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900">
+                Create Task
+            </h1>
+            <p class="mt-1 text-gray-600">
+                Create a new task and assign it to a project.
+            </p>
+        </div>
+        
+        {{-- Task form --}}
+        <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+            <form action="{{ route('tasks.store') }}" method="post">
+                @csrf
+
+                <div>
+                    <label for="project_id" class="mb-2 block text-sm font-medium text-gray-700">
+                        Project
+                    </label>
+                    <select 
+                        id="project_id"
+                        name="project_id" 
+                        required
+                        class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-900 shadow-sm outline-none transition focus:border-blue-500 focus:ring-blue-20"
+                    >
+                        <option value="">Select a project...</option>
+                        @foreach ($projects as $project)
+                            <option 
+                                value="{{ $project->id }}"
+                                @selected(old('project_id') == $project->id)
+                            >
+                                {{ $project->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div>
+                    <label for="name" class="mb-2 block text-sm font-medium text-gray-700">
+                        Task Name
+                    </label>
+                    <input type="text" 
+                        id="name" 
+                        name="name" 
+                        value="{{ old('name') }}" 
+                        required
+                        class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 shadow-sm outline-none transition placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus-ring-blue-200"
+                    >
+                </div>
+
+                <div class="flex items-center justify-end gap3 border-t border-gray-100 pt-6">
+                    <a href="{{ route('tasks.index') }}" class="rounded-lg border border-gray-300 px-4 py-2 font-medium text-gray-700 transition hover:bg-gray-50">
+                        Cancel
+                    </a>
+                    <button type="submit" class="rounded-lg bg-blue-600 px-4 py-2 font-medium text-white transition hover:bg-blue-700">
+                        Create Task
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+@endsection
